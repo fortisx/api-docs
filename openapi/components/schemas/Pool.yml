@@ -1,0 +1,51 @@
+type: object
+required: [id, networkCode, providerSlug, name, aprPct, feePct, verified, updatedAt]
+properties:
+  id:
+    type: integer
+    example: 1
+  networkCode:
+    type: string
+    example: SOL
+  providerSlug:
+    type: string
+    example: marinade
+  name:
+    type: string
+    example: Marinade Finance
+  avatarUrl:
+    type: string
+    example: https://cdn.example.com/logos/marinade.png
+  stakeNative:
+    type: string
+    example: "4283231.39200000"
+  stakeUsd:
+    type: string
+    example: "10232132.33"
+  shareRatio:
+    type: string
+    example: "0.038542"
+  aprPct:
+    type: string
+    example: "6.41"
+  feePct:
+    type: string
+    example: "5.00"
+  verified:
+    type: boolean
+    example: true
+  tvlUpdatedAt:
+    type: string
+    example: "2022-10-01 13:00:00"
+  aprUpdatedAt:
+    type: string
+    example: "2022-10-01 13:00:00"
+  feeUpdatedAt:
+    type: string
+    example: "2022-10-01 13:00:00"
+  lastSeenAt:
+    type: string
+    example: "2022-10-01 13:00:00"
+  updatedAt:
+    type: string
+    example: "2022-10-01 13:00:00"

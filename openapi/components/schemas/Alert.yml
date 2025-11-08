@@ -1,0 +1,52 @@
+type: object
+required:
+  - id
+  - networkCode
+  - stakingPoolId
+  - eventType
+  - windowMinutes
+  - valueFrom
+  - valueTo
+  - unit
+  - deltaAbs
+  - deltaRelPct
+  - detectedAt
+properties:
+  id:
+    type: integer
+    example: 1119
+  networkCode:
+    type: string
+    example: SOL
+  stakingPoolId:
+    type: integer
+    example: 82
+  eventType:
+    type: string
+    enum: [TVL_Spike, TVL_Drop, APR_Spike, APR_Drop, Fee_Spike, Fee_Drop]
+    example: TVL_Spike
+  windowMinutes:
+    type: integer
+    example: 60
+  valueFrom:
+    type: string
+    example: "5200000.000000000000000000"
+  valueTo:
+    type: string
+    example: "6050000.000000000000000000"
+  unit:
+    type: string
+    example: USD
+  tokenSymbol:
+    type: string
+    nullable: true
+    example: SOL
+  deltaAbs:
+    type: string
+    example: "850000.000000000000000000"
+  deltaRelPct:
+    type: string
+    example: "16.346154"
+  detectedAt:
+    type: string
+    example: "2022-10-01 13:00:00"

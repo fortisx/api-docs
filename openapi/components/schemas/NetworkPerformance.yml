@@ -1,0 +1,22 @@
+type: object
+required: [tps, avgFeeNative, avgFeeUsd, blockTimeS, status, updatedAt]
+properties:
+  tps:
+    type: string
+    example: "3412.55"
+  avgFeeNative:
+    type: string
+    example: "0.000005"
+  avgFeeUsd:
+    type: string
+    example: "0.0009"
+  blockTimeS:
+    type: string
+    example: "0.41"
+  status:
+    type: string
+    enum: [Stable, High Load, Low Load, Unstable]
+    example: Stable
+  updatedAt:
+    type: string
+    example: "2022-10-01 13:00:00"

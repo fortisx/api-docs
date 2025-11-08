@@ -1,0 +1,24 @@
+get:
+  tags: [Networks]
+  summary: List supported networks
+  description: Returns a minimal summary of all supported networks (id, code, name, native symbol, PoS flag, and status).
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: ../components/schemas/NetworkMinimal.yml
+          examples:
+            example:
+              value:
+                - { id: 1, code: "ETH", name: "Ethereum", nativeSymbol: "ETH", isPos: true, status: "Stable" }
+                - { id: 2, code: "SOL", name: "Solana", nativeSymbol: "SOL", isPos: true, status: "High Load" }
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

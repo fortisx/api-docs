@@ -1,0 +1,15 @@
+type: object
+required: [activeNodes, activeValidators, totalBlocks, updatedAt]
+properties:
+  activeNodes:
+    type: integer
+    example: 178
+  activeValidators:
+    type: integer
+    example: 1672
+  totalBlocks:
+    type: integer
+    example: 21192392
+  updatedAt:
+    type: string
+    example: "2022-10-01 13:00:00"

@@ -1,0 +1,35 @@
+get:
+  tags: [Networks]
+  summary: Get network performance
+  description: Returns performance metrics for a single network — TPS, fees, block time, status, and last update time.
+  parameters:
+    - in: path
+      name: code
+      required: true
+      schema:
+        type: string
+      description: Network code (e.g., ETH, SOL, DOT, ...)
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/NetworkPerformance.yml
+          examples:
+            example:
+              value:
+                tps: "3400.5"
+                avgFeeNative: "0.000005"
+                avgFeeUsd: "0.001"
+                blockTimeS: "0.4"
+                status: "Stable"
+                updatedAt: "2022-10-01 13:00:00"
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '404':
+      $ref: ../components/responses/NotFound.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

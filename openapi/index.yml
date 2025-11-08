@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Fortisx Public API
+  version: 1.0.0
+  description: |
+    Minimal OpenAPI specification that powers the API Reference.
+    The interactive Try It panel is intentionally disabled for this demo.
+
+x-hideTryItPanel: true
+
+servers:
+  - url: https://api.fortisx.fi/v1
+    description: Demo host (replace with your own in production)
+
+tags:
+  - name: System
+    description: Service health and meta
+  - name: Networks
+    description: Blockchain network endpoints
+  - name: Pools
+    description: Staking pools and validators data
+  - name: Alerts
+    description: Analytical alerts about staking pool and network metric changes
+  - name: Webhooks
+    description: Manage a single webhook subscription for real-time alert events (subscribe/update, status, delete).
+
+x-tagGroups:
+  - name: API Reference
+    tags: [System, Networks, Pools, Alerts, Webhooks]
+
+paths:
+  /ping:
+    $ref: ./paths/ping.yml
+  /networks:
+    $ref: ./paths/networks-list.yml
+  /networks/{code}:
+    $ref: ./paths/networks-single.yml
+  /networks/{code}/kpi:
+    $ref: ./paths/networks-kpi.yml
+  /networks/{code}/performance:
+    $ref: ./paths/networks-performance.yml
+  /networks/{code}/apr:
+    $ref: ./paths/networks-apr.yml
+  /pools:
+    $ref: ./paths/pools-list.yml
+  /pools/{id}:
+    $ref: ./paths/pools-single.yml
+  /alerts:
+    $ref: ./paths/alerts-list.yml
+  /webhooks/subscription:
+    $ref: ./paths/webhooks-alerts-subscription.yml
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: API Key
+
+security:
+  - bearerAuth: []

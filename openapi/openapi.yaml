@@ -1,0 +1,930 @@
+openapi: 3.0.3
+info:
+  title: Fortisx Public API
+  version: 1.0.0
+  description: |
+    Minimal OpenAPI specification that powers the API Reference.
+    The interactive Try It panel is intentionally disabled for this demo.
+servers:
+  - url: https://api.fortisx.fi/v1
+    description: Demo host (replace with your own in production)
+security:
+  - bearerAuth: []
+tags:
+  - name: System
+    description: Service health and meta
+  - name: Networks
+    description: Blockchain network endpoints
+  - name: Pools
+    description: Staking pools and validators data
+  - name: Alerts
+    description: Analytical alerts about staking pool and network metric changes
+  - name: Webhooks
+    description: Manage a single webhook subscription for real-time alert events (subscribe/update, status, delete).
+paths:
+  /ping:
+    get:
+      tags:
+        - System
+      summary: Ping
+      description: Lightweight health-check endpoint. Returns current service status.
+      security: []
+      responses:
+        '200':
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PingResponse'
+              examples:
+                ok:
+                  value:
+                    status: ok
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /networks:
+    get:
+      tags:
+        - Networks
+      summary: List supported networks
+      description: Returns a minimal summary of all supported networks (id, code, name, native symbol, PoS flag, and status).
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NetworkMinimal'
+              examples:
+                example:
+                  value:
+                    - id: 1
+                      code: ETH
+                      name: Ethereum
+                      nativeSymbol: ETH
+                      isPos: true
+                      status: Stable
+                    - id: 2
+                      code: SOL
+                      name: Solana
+                      nativeSymbol: SOL
+                      isPos: true
+                      status: High Load
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /networks/{code}:
+    get:
+      tags:
+        - Networks
+      summary: Get single network
+      description: Returns the same minimal summary as `/networks`, but for a single network identified by its code.
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+          description: Network code (e.g., ETH, SOL, DOT)
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NetworkMinimal'
+              examples:
+                example:
+                  value:
+                    id: 2
+                    code: SOL
+                    name: Solana
+                    nativeSymbol: SOL
+                    isPos: true
+                    status: Stable
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /networks/{code}/kpi:
+    get:
+      tags:
+        - Networks
+      summary: Get network KPI
+      description: Returns core infrastructure metrics for a single network — active nodes, validators, total blocks, and last update time.
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+          description: Network code (e.g., ETH, SOL, DOT, ...)
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NetworkKpi'
+              examples:
+                example:
+                  value:
+                    activeNodes: 175
+                    activeValidators: 1500
+                    totalBlocks: 1000000
+                    updatedAt: '2022-10-01 13:00:00'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /networks/{code}/performance:
+    get:
+      tags:
+        - Networks
+      summary: Get network performance
+      description: Returns performance metrics for a single network — TPS, fees, block time, status, and last update time.
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+          description: Network code (e.g., ETH, SOL, DOT, ...)
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NetworkPerformance'
+              examples:
+                example:
+                  value:
+                    tps: '3400.5'
+                    avgFeeNative: '0.000005'
+                    avgFeeUsd: '0.001'
+                    blockTimeS: '0.4'
+                    status: Stable
+                    updatedAt: '2022-10-01 13:00:00'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /networks/{code}/apr:
+    get:
+      tags:
+        - Networks
+      summary: Get network APR and staking data
+      description: Returns economic metrics for a single network — validator APR, staking ratios, TVL, total supply, and last update time.
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema:
+            type: string
+          description: Network code (e.g., ETH, SOL, DOT, ...)
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NetworkApr'
+              examples:
+                example:
+                  value:
+                    validatorApr: '6.342'
+                    stakingRatio: '0.672'
+                    stakingTvlNative: '4321546.38200000'
+                    stakingTvlUsd: '13432154.22'
+                    totalSupplyNative: '98231544.00000000'
+                    totalSupplyUsd: '302130123.11'
+                    source: stakingrewards.com
+                    updatedAt: '2022-10-01 13:00:00'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /pools:
+    get:
+      tags:
+        - Pools
+      summary: List staking pools
+      description: Returns a paginated list of staking pools with filtering and sorting options.
+      parameters:
+        - in: query
+          name: network
+          schema:
+            type: string
+          description: Filter by network code (e.g., SOL)
+        - in: query
+          name: providerSlug
+          schema:
+            type: string
+          description: Filter by provider slug
+        - in: query
+          name: name
+          schema:
+            type: string
+          description: Filter by pool name (case-insensitive substring match)
+        - in: query
+          name: sortBy
+          schema:
+            type: string
+            enum:
+              - aprPct
+              - stakeUsd
+              - shareRatio
+              - feePct
+            default: aprPct
+          description: Field to sort by
+        - in: query
+          name: sortDir
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+            default: desc
+          description: Sort direction
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+          description: Number of records to return
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of records to skip
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PoolsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestInvalidParam'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /pools/{id}:
+    get:
+      tags:
+        - Pools
+      summary: Get staking pool by ID
+      description: Returns detailed information about a single staking pool.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: Pool ID
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PoolDetailed'
+              examples:
+                example:
+                  value:
+                    id: 1
+                    networkCode: SOL
+                    providerSlug: marinade
+                    name: Marinade Finance
+                    avatarUrl: https://cdn.example.com/logos/marinade.png
+                    description: Non-custodial staking protocol on Solana with liquid staking tokens (mSOL).
+                    website: https://marinade.finance
+                    stakeNative: '4283231.39200000'
+                    stakeUsd: '10232132.33'
+                    shareRatio: '0.038542'
+                    aprPct: '6.41'
+                    feePct: '5.00'
+                    delegatorsCount: 20400
+                    verified: true
+                    tvlUpdatedAt: '2022-10-01 13:00:00'
+                    aprUpdatedAt: '2022-10-01 13:00:00'
+                    feeUpdatedAt: '2022-10-01 13:00:00'
+                    lastSeenAt: '2022-10-01 13:00:00'
+                    updatedAt: '2022-10-01 13:00:00'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /alerts:
+    get:
+      tags:
+        - Alerts
+      summary: List staking alerts
+      description: Returns recent staking alerts detected by analytics, with filtering and pagination.
+      parameters:
+        - in: query
+          name: network
+          schema:
+            type: string
+          description: Filter by network code (e.g., SOL, ETH)
+        - in: query
+          name: poolId
+          schema:
+            type: integer
+            minimum: 1
+          description: Filter by staking pool ID
+        - in: query
+          name: eventType
+          schema:
+            type: string
+            enum:
+              - TVL_Spike
+              - TVL_Drop
+              - APR_Spike
+              - APR_Drop
+              - Fee_Spike
+              - Fee_Drop
+          description: Filter by alert type
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+          description: Number of records to return
+        - in: query
+          name: offset
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Number of records to skip
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertsResponse'
+              examples:
+                example:
+                  value:
+                    total: 2
+                    limit: 50
+                    offset: 0
+                    items:
+                      - id: 1119
+                        networkCode: SOL
+                        stakingPoolId: 82
+                        eventType: TVL_Spike
+                        windowMinutes: 60
+                        valueFrom: '5200000.000000000000000000'
+                        valueTo: '6050000.000000000000000000'
+                        unit: USD
+                        tokenSymbol: SOL
+                        deltaAbs: '850000.000000000000000000'
+                        deltaRelPct: '16.346154'
+                        detectedAt: '2022-10-01 13:00:00'
+                      - id: 1120
+                        networkCode: ETH
+                        stakingPoolId: 4
+                        eventType: APR_Drop
+                        windowMinutes: 1440
+                        valueFrom: '0.061200000000000000'
+                        valueTo: '0.057800000000000000'
+                        unit: APR
+                        tokenSymbol: null
+                        deltaAbs: '-0.003400000000000000'
+                        deltaRelPct: '-5.555556'
+                        detectedAt: '2022-10-01 13:00:00'
+        '400':
+          $ref: '#/components/responses/BadRequestInvalidParam'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /webhooks/subscription:
+    put:
+      tags:
+        - Webhooks
+      summary: Upsert alerts webhook subscription
+      description: Creates or updates the single subscription for alert events.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebhookSubscriptionUpsertRequest'
+            examples:
+              example:
+                value:
+                  url: https://example.com/webhooks/fortisx
+                  secret: your-secret
+      responses:
+        '200':
+          description: Subscription is active
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookSubscriptionResponse'
+              examples:
+                example:
+                  value:
+                    url: https://example.com/webhooks/fortisx
+                    status: active
+                    createdAt: '2022-10-01 13:00:00'
+                    updatedAt: '2022-10-01 13:00:00'
+                    secret: only-returned-here-if-generated-or-updated
+        '400':
+          $ref: '#/components/responses/BadRequestInvalidParam'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    get:
+      tags:
+        - Webhooks
+      summary: Get alerts webhook subscription status
+      description: Returns the current subscription status or none if not configured.
+      responses:
+        '200':
+          description: Status payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhookSubscriptionResponse'
+              examples:
+                active:
+                  value:
+                    url: https://example.com/webhooks/fortisx
+                    status: active
+                    createdAt: '2022-10-01 13:00:00'
+                    updatedAt: '2022-10-01 13:00:00'
+                none:
+                  value:
+                    url: null
+                    status: none
+                    createdAt: null
+                    updatedAt: null
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+    delete:
+      tags:
+        - Webhooks
+      summary: Delete alerts webhook subscription
+      description: Removes the current subscription (if any).
+      responses:
+        '204':
+          description: Subscription deleted (or none existed)
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: API Key
+  schemas:
+    PingResponse:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          example: ok
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          example: internal error
+    NetworkMinimal:
+      type: object
+      required:
+        - id
+        - code
+        - name
+        - nativeSymbol
+        - isPos
+        - status
+      properties:
+        id:
+          type: integer
+          example: 1
+        code:
+          type: string
+          example: ETH
+        name:
+          type: string
+          example: Ethereum
+        nativeSymbol:
+          type: string
+          example: ETH
+        isPos:
+          type: boolean
+          example: true
+        status:
+          type: string
+          enum:
+            - Stable
+            - High Load
+            - Low Load
+            - Unstable
+          example: Stable
+    NetworkKpi:
+      type: object
+      required:
+        - activeNodes
+        - activeValidators
+        - totalBlocks
+        - updatedAt
+      properties:
+        activeNodes:
+          type: integer
+          example: 178
+        activeValidators:
+          type: integer
+          example: 1672
+        totalBlocks:
+          type: integer
+          example: 21192392
+        updatedAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+    NetworkPerformance:
+      type: object
+      required:
+        - tps
+        - avgFeeNative
+        - avgFeeUsd
+        - blockTimeS
+        - status
+        - updatedAt
+      properties:
+        tps:
+          type: string
+          example: '3412.55'
+        avgFeeNative:
+          type: string
+          example: '0.000005'
+        avgFeeUsd:
+          type: string
+          example: '0.0009'
+        blockTimeS:
+          type: string
+          example: '0.41'
+        status:
+          type: string
+          enum:
+            - Stable
+            - High Load
+            - Low Load
+            - Unstable
+          example: Stable
+        updatedAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+    NetworkApr:
+      type: object
+      required:
+        - validatorApr
+        - stakingRatio
+        - stakingTvlNative
+        - stakingTvlUsd
+        - totalSupplyNative
+        - totalSupplyUsd
+        - source
+        - updatedAt
+      properties:
+        validatorApr:
+          type: string
+          example: '6.342'
+        stakingRatio:
+          type: string
+          example: '0.672'
+        stakingTvlNative:
+          type: string
+          example: '4321546.38200000'
+        stakingTvlUsd:
+          type: string
+          example: '13432154.22'
+        totalSupplyNative:
+          type: string
+          example: '98231544.00000000'
+        totalSupplyUsd:
+          type: string
+          example: '302130123.11'
+        source:
+          type: string
+          example: stakingrewards.com
+        updatedAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+    Pool:
+      type: object
+      required:
+        - id
+        - networkCode
+        - providerSlug
+        - name
+        - aprPct
+        - feePct
+        - verified
+        - updatedAt
+      properties:
+        id:
+          type: integer
+          example: 1
+        networkCode:
+          type: string
+          example: SOL
+        providerSlug:
+          type: string
+          example: marinade
+        name:
+          type: string
+          example: Marinade Finance
+        avatarUrl:
+          type: string
+          example: https://cdn.example.com/logos/marinade.png
+        stakeNative:
+          type: string
+          example: '4283231.39200000'
+        stakeUsd:
+          type: string
+          example: '10232132.33'
+        shareRatio:
+          type: string
+          example: '0.038542'
+        aprPct:
+          type: string
+          example: '6.41'
+        feePct:
+          type: string
+          example: '5.00'
+        verified:
+          type: boolean
+          example: true
+        tvlUpdatedAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+        aprUpdatedAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+        feeUpdatedAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+        lastSeenAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+        updatedAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+    PoolsResponse:
+      type: object
+      required:
+        - total
+        - limit
+        - offset
+        - items
+      properties:
+        total:
+          type: integer
+          example: 214
+        limit:
+          type: integer
+          example: 10
+        offset:
+          type: integer
+          example: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pool'
+    PoolDetailed:
+      allOf:
+        - $ref: '#/components/schemas/Pool'
+        - type: object
+          properties:
+            description:
+              type: string
+              example: Non-custodial staking protocol on Solana with liquid staking tokens (mSOL).
+            website:
+              type: string
+              example: https://marinade.finance
+            delegatorsCount:
+              type: integer
+              example: 20412
+    Alert:
+      type: object
+      required:
+        - id
+        - networkCode
+        - stakingPoolId
+        - eventType
+        - windowMinutes
+        - valueFrom
+        - valueTo
+        - unit
+        - deltaAbs
+        - deltaRelPct
+        - detectedAt
+      properties:
+        id:
+          type: integer
+          example: 1119
+        networkCode:
+          type: string
+          example: SOL
+        stakingPoolId:
+          type: integer
+          example: 82
+        eventType:
+          type: string
+          enum:
+            - TVL_Spike
+            - TVL_Drop
+            - APR_Spike
+            - APR_Drop
+            - Fee_Spike
+            - Fee_Drop
+          example: TVL_Spike
+        windowMinutes:
+          type: integer
+          example: 60
+        valueFrom:
+          type: string
+          example: '5200000.000000000000000000'
+        valueTo:
+          type: string
+          example: '6050000.000000000000000000'
+        unit:
+          type: string
+          example: USD
+        tokenSymbol:
+          type: string
+          nullable: true
+          example: SOL
+        deltaAbs:
+          type: string
+          example: '850000.000000000000000000'
+        deltaRelPct:
+          type: string
+          example: '16.346154'
+        detectedAt:
+          type: string
+          example: '2022-10-01 13:00:00'
+    AlertsResponse:
+      type: object
+      required:
+        - total
+        - limit
+        - offset
+        - items
+      properties:
+        total:
+          type: integer
+          example: 2
+        limit:
+          type: integer
+          example: 50
+        offset:
+          type: integer
+          example: 0
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alert'
+    WebhookSubscriptionResponse:
+      type: object
+      properties:
+        url:
+          type: string
+        status:
+          type: string
+          enum:
+            - active
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        secret:
+          type: string
+          nullable: true
+          description: Returned only when a new secret is generated or explicitly updated
+    WebhookSubscriptionUpsertRequest:
+      type: object
+      required:
+        - url
+        - event
+      properties:
+        url:
+          type: string
+          format: uri
+          description: HTTPS callback URL
+        secret:
+          type: string
+          description: Optional secret used for HMAC signatures
+  responses:
+    InternalServerError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: internal server error
+    ServiceUnavailable:
+      description: Service temporarily unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: service unavailable
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: unauthorized
+    NotFound:
+      description: Route not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: not found
+    BadRequestInvalidParam:
+      description: Invalid parameter
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: missing <NAME> parameter
+x-hideTryItPanel: true
+x-tagGroups:
+  - name: API Reference
+    tags:
+      - System
+      - Networks
+      - Pools
+      - Alerts
+      - Webhooks

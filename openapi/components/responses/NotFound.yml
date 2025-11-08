@@ -1,0 +1,7 @@
+description: Route not found
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Error.yml
+    example:
+      error: not found

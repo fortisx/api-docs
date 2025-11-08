@@ -1,0 +1,48 @@
+get:
+  tags: [Pools]
+  summary: Get staking pool by ID
+  description: Returns detailed information about a single staking pool.
+  parameters:
+    - in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+      description: Pool ID
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/PoolDetailed.yml
+          examples:
+            example:
+              value:
+                id: 1
+                networkCode: "SOL"
+                providerSlug: "marinade"
+                name: "Marinade Finance"
+                avatarUrl: "https://cdn.example.com/logos/marinade.png"
+                description: "Non-custodial staking protocol on Solana with liquid staking tokens (mSOL)."
+                website: "https://marinade.finance"
+                stakeNative: "4283231.39200000"
+                stakeUsd: "10232132.33"
+                shareRatio: "0.038542"
+                aprPct: "6.41"
+                feePct: "5.00"
+                delegatorsCount: 20400
+                verified: true
+                tvlUpdatedAt: "2022-10-01 13:00:00"
+                aprUpdatedAt: "2022-10-01 13:00:00"
+                feeUpdatedAt: "2022-10-01 13:00:00"
+                lastSeenAt: "2022-10-01 13:00:00"
+                updatedAt: "2022-10-01 13:00:00"
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '404':
+      $ref: ../components/responses/NotFound.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

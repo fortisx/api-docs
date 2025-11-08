@@ -1,0 +1,19 @@
+get:
+  tags: [System]
+  summary: Ping
+  description: Lightweight health-check endpoint. Returns current service status.
+  security: []
+  responses:
+    '200':
+      description: Service is up
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/PingResponse.yml
+          examples:
+            ok:
+              value: { "status": "ok" }
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

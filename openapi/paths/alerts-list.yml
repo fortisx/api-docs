@@ -1,0 +1,83 @@
+get:
+  tags: [Alerts]
+  summary: List staking alerts
+  description: Returns recent staking alerts detected by analytics, with filtering and pagination.
+  parameters:
+    - in: query
+      name: network
+      schema:
+        type: string
+      description: Filter by network code (e.g., SOL, ETH)
+    - in: query
+      name: poolId
+      schema:
+        type: integer
+        minimum: 1
+      description: Filter by staking pool ID
+    - in: query
+      name: eventType
+      schema:
+        type: string
+        enum: [TVL_Spike, TVL_Drop, APR_Spike, APR_Drop, Fee_Spike, Fee_Drop]
+      description: Filter by alert type
+    - in: query
+      name: limit
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 50
+      description: Number of records to return
+    - in: query
+      name: offset
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+      description: Number of records to skip
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/AlertsResponse.yml
+          examples:
+            example:
+              value:
+                total: 2
+                limit: 50
+                offset: 0
+                items:
+                  - id: 1119
+                    networkCode: "SOL"
+                    stakingPoolId: 82
+                    eventType: "TVL_Spike"
+                    windowMinutes: 60
+                    valueFrom: "5200000.000000000000000000"
+                    valueTo: "6050000.000000000000000000"
+                    unit: "USD"
+                    tokenSymbol: "SOL"
+                    deltaAbs: "850000.000000000000000000"
+                    deltaRelPct: "16.346154"
+                    detectedAt: "2022-10-01 13:00:00"
+                  - id: 1120
+                    networkCode: "ETH"
+                    stakingPoolId: 4
+                    eventType: "APR_Drop"
+                    windowMinutes: 1440
+                    valueFrom: "0.061200000000000000"
+                    valueTo: "0.057800000000000000"
+                    unit: "APR"
+                    tokenSymbol: null
+                    deltaAbs: "-0.003400000000000000"
+                    deltaRelPct: "-5.555556"
+                    detectedAt: "2022-10-01 13:00:00"
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '400':
+      $ref: ../components/responses/BadRequestInvalidParam.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

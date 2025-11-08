@@ -1,0 +1,7 @@
+description: Unauthorized
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Error.yml
+    example:
+      error: unauthorized

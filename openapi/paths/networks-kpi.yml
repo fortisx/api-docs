@@ -1,0 +1,33 @@
+get:
+  tags: [Networks]
+  summary: Get network KPI
+  description: Returns core infrastructure metrics for a single network — active nodes, validators, total blocks, and last update time.
+  parameters:
+    - in: path
+      name: code
+      required: true
+      schema:
+        type: string
+      description: Network code (e.g., ETH, SOL, DOT, ...)
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/NetworkKpi.yml
+          examples:
+            example:
+              value:
+                activeNodes: 175
+                activeValidators: 1500
+                totalBlocks: 1000000
+                updatedAt: "2022-10-01 13:00:00"
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '404':
+      $ref: ../components/responses/NotFound.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

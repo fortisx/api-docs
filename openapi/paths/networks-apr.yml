@@ -1,0 +1,37 @@
+get:
+  tags: [Networks]
+  summary: Get network APR and staking data
+  description: Returns economic metrics for a single network — validator APR, staking ratios, TVL, total supply, and last update time.
+  parameters:
+    - in: path
+      name: code
+      required: true
+      schema:
+        type: string
+      description: Network code (e.g., ETH, SOL, DOT, ...)
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/NetworkApr.yml
+          examples:
+            example:
+              value:
+                validatorApr: "6.342"
+                stakingRatio: "0.672"
+                stakingTvlNative: "4321546.38200000"
+                stakingTvlUsd: "13432154.22"
+                totalSupplyNative: "98231544.00000000"
+                totalSupplyUsd: "302130123.11"
+                source: "stakingrewards.com"
+                updatedAt: "2022-10-01 13:00:00"
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '404':
+      $ref: ../components/responses/NotFound.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

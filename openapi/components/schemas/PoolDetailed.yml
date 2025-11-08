@@ -1,0 +1,13 @@
+allOf:
+  - $ref: ./Pool.yml
+  - type: object
+    properties:
+      description:
+        type: string
+        example: Non-custodial staking protocol on Solana with liquid staking tokens (mSOL).
+      website:
+        type: string
+        example: https://marinade.finance
+      delegatorsCount:
+        type: integer
+        example: 20412

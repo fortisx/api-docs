@@ -1,0 +1,27 @@
+type: object
+required: [validatorApr, stakingRatio, stakingTvlNative, stakingTvlUsd, totalSupplyNative, totalSupplyUsd, source, updatedAt]
+properties:
+  validatorApr:
+    type: string
+    example: "6.342"
+  stakingRatio:
+    type: string
+    example: "0.672"
+  stakingTvlNative:
+    type: string
+    example: "4321546.38200000"
+  stakingTvlUsd:
+    type: string
+    example: "13432154.22"
+  totalSupplyNative:
+    type: string
+    example: "98231544.00000000"
+  totalSupplyUsd:
+    type: string
+    example: "302130123.11"
+  source:
+    type: string
+    example: "stakingrewards.com"
+  updatedAt:
+    type: string
+    example: "2022-10-01 13:00:00"

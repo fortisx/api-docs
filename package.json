@@ -1,0 +1,11 @@
+{
+  "name": "fortisx-docs",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('openapi',{recursive:true})\" && redocly bundle openapi/index.yml -o openapi/openapi.yaml --ext yaml"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^2.10.0"
+  }
+}

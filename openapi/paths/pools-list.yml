@@ -1,0 +1,64 @@
+get:
+  tags: [Pools]
+  summary: List staking pools
+  description: Returns a paginated list of staking pools with filtering and sorting options.
+  parameters:
+    - in: query
+      name: network
+      schema:
+        type: string
+      description: Filter by network code (e.g., SOL)
+    - in: query
+      name: providerSlug
+      schema:
+        type: string
+      description: Filter by provider slug
+    - in: query
+      name: name
+      schema:
+        type: string
+      description: Filter by pool name (case-insensitive substring match)
+    - in: query
+      name: sortBy
+      schema:
+        type: string
+        enum: [aprPct, stakeUsd, shareRatio, feePct]
+        default: aprPct
+      description: Field to sort by
+    - in: query
+      name: sortDir
+      schema:
+        type: string
+        enum: [asc, desc]
+        default: desc
+      description: Sort direction
+    - in: query
+      name: limit
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 50
+      description: Number of records to return
+    - in: query
+      name: offset
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+      description: Number of records to skip
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/PoolsResponse.yml
+    '400':
+      $ref: ../components/responses/BadRequestInvalidParam.yml
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

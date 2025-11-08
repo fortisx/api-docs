@@ -1,0 +1,35 @@
+get:
+  tags: [Networks]
+  summary: Get single network
+  description: Returns the same minimal summary as `/networks`, but for a single network identified by its code.
+  parameters:
+    - in: path
+      name: code
+      required: true
+      schema:
+        type: string
+      description: Network code (e.g., ETH, SOL, DOT)
+  responses:
+    '200':
+      description: Successful response
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/NetworkMinimal.yml
+          examples:
+            example:
+              value:
+                id: 2
+                code: "SOL"
+                name: "Solana"
+                nativeSymbol: "SOL"
+                isPos: true
+                status: "Stable"
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '404':
+      $ref: ../components/responses/NotFound.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml

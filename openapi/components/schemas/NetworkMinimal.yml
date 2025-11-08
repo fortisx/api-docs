@@ -1,0 +1,22 @@
+type: object
+required: [id, code, name, nativeSymbol, isPos, status]
+properties:
+  id:
+    type: integer
+    example: 1
+  code:
+    type: string
+    example: ETH
+  name:
+    type: string
+    example: Ethereum
+  nativeSymbol:
+    type: string
+    example: ETH
+  isPos:
+    type: boolean
+    example: true
+  status:
+    type: string
+    enum: [Stable, High Load, Low Load, Unstable]
+    example: Stable

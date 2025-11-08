@@ -1,0 +1,7 @@
+description: Invalid parameter
+content:
+  application/json:
+    schema:
+      $ref: ../schemas/Error.yml
+    example:
+      error: "missing <NAME> parameter"

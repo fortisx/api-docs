@@ -1,0 +1,17 @@
+type: object
+properties:
+  url:
+    type: string
+  status:
+    type: string
+    enum: [active]
+  createdAt:
+    type: string
+    format: date-time
+  updatedAt:
+    type: string
+    format: date-time
+  secret:
+    type: string
+    nullable: true
+    description: Returned only when a new secret is generated or explicitly updated

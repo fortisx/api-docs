@@ -1,0 +1,81 @@
+put:
+  tags: [Webhooks]
+  summary: Upsert alerts webhook subscription
+  description: Creates or updates the single subscription for alert events.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/WebhookSubscriptionUpsertRequest.yml
+        examples:
+          example:
+            value:
+              url: "https://example.com/webhooks/fortisx"
+              secret: "your-secret"
+  responses:
+    '200':
+      description: Subscription is active
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/WebhookSubscriptionResponse.yml
+          examples:
+            example:
+              value:
+                url: "https://example.com/webhooks/fortisx"
+                status: "active"
+                createdAt: "2022-10-01 13:00:00"
+                updatedAt: "2022-10-01 13:00:00"
+                secret: "only-returned-here-if-generated-or-updated"
+    '400':
+      $ref: ../components/responses/BadRequestInvalidParam.yml
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml
+get:
+  tags: [Webhooks]
+  summary: Get alerts webhook subscription status
+  description: Returns the current subscription status or none if not configured.
+  responses:
+    '200':
+      description: Status payload
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/WebhookSubscriptionResponse.yml
+          examples:
+            active:
+              value:
+                url: "https://example.com/webhooks/fortisx"
+                status: "active"
+                createdAt: "2022-10-01 13:00:00"
+                updatedAt: "2022-10-01 13:00:00"
+            none:
+              value:
+                url: null
+                status: "none"
+                createdAt: null
+                updatedAt: null
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml
+delete:
+  tags: [Webhooks]
+  summary: Delete alerts webhook subscription
+  description: Removes the current subscription (if any).
+  responses:
+    '204':
+      description: Subscription deleted (or none existed)
+    '401':
+      $ref: ../components/responses/Unauthorized.yml
+    '500':
+      $ref: ../components/responses/InternalServerError.yml
+    '503':
+      $ref: ../components/responses/ServiceUnavailable.yml
